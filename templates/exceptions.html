@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion des Exceptions{% endblock %}
+
+{% block content %}
+
+<section class="rounded-3xl bg-gradient-to-br from-red-600 via-orange-600 to-yellow-600 p-10 shadow-2xl shadow-red-950/50 mb-8">
+    <p class="text-orange-100 font-semibold mb-3">Documentation Python</p>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-5">
+        Gestion des Exceptions en Python
+    </h1>
+
+    <p class="text-lg text-orange-50 max-w-3xl">
+        Les exceptions permettent de détecter et de traiter les erreurs pendant l'exécution
+        d'un programme afin d'éviter son arrêt brutal.
+    </p>
+</section>
+
+<section class="grid md:grid-cols-4 gap-5 mb-8">
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h2 class="text-xl font-bold text-blue-400 mb-2">try</h2>
+        <p class="text-slate-300 text-sm">
+            Contient le code qui peut provoquer une erreur.
+        </p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h2 class="text-xl font-bold text-red-400 mb-2">except</h2>
+        <p class="text-slate-300 text-sm">
+            Intercepte et traite l'erreur détectée.
+        </p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h2 class="text-xl font-bold text-emerald-400 mb-2">else</h2>
+        <p class="text-slate-300 text-sm">
+            S'exécute uniquement si aucune erreur n'est produite.
+        </p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h2 class="text-xl font-bold text-purple-400 mb-2">finally</h2>
+        <p class="text-slate-300 text-sm">
+            S'exécute toujours, avec ou sans erreur.
+        </p>
+    </div>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Cas Pratique : Division Sécurisée</h2>
+
+    <p class="text-slate-300 mb-5">
+        Cet exemple permet de tester une division et de gérer le cas où le diviseur est égal à zéro.
+    </p>
+
+    <form method="POST" class="grid md:grid-cols-3 gap-4 items-end">
+        {% csrf_token %}
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-2">Dividende</label>
+            <input
+                type="number"
+                step="any"
+                name="dividende"
+                value="{{ dividende }}"
+                required
+                class="w-full rounded-xl bg-slate-950 border border-white/10 px-4 py-3 text-white outline-none focus:border-orange-400"
+            >
+        </div>
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-2">Diviseur</label>
+            <input
+                type="number"
+                step="any"
+                name="diviseur"
+                value="{{ diviseur }}"
+                required
+                class="w-full rounded-xl bg-slate-950 border border-white/10 px-4 py-3 text-white outline-none focus:border-orange-400"
+            >
+        </div>
+
+        <button
+            type="submit"
+            class="rounded-xl bg-orange-600 hover:bg-orange-500 px-6 py-3 font-semibold transition"
+        >
+            Effectuer le Calcul
+        </button>
+    </form>
+
+    {% if resultat is not None %}
+    <div class="mt-7 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-5">
+        <p class="text-emerald-300 text-sm">Calcul réussi</p>
+        <p class="text-3xl font-bold text-emerald-400">
+            Résultat : {{ resultat }}
+        </p>
+    </div>
+    {% endif %}
+
+    {% if erreur %}
+    <div class="mt-7 rounded-2xl bg-red-500/10 border border-red-500/30 p-5">
+        <p class="text-red-300 text-sm">Exception interceptée</p>
+        <p class="text-2xl font-bold text-red-400">
+            {{ erreur }}
+        </p>
+    </div>
+    {% endif %}
+
+    {% if message_final %}
+    <div class="mt-5 rounded-2xl bg-slate-950 border border-white/10 p-5">
+        <p class="text-purple-300 font-semibold">
+            {{ message_final }}
+        </p>
+    </div>
+    {% endif %}
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Exemple de Code</h2>
+
+    <pre class="rounded-xl bg-black p-5 overflow-x-auto text-sm text-slate-200"><code>try:
+    resultat = dividende / diviseur
+
+except ZeroDivisionError:
+    print("Division par zéro impossible.")
+
+except ValueError:
+    print("Valeur invalide.")
+
+else:
+    print("Calcul réussi :", resultat)
+
+finally:
+    print("Fin du traitement.")</code></pre>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7">
+    <h2 class="text-2xl font-bold mb-4">Quelques Exceptions Courantes</h2>
+
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-orange-600">
+                <tr>
+                    <th class="p-3 text-left">Exception</th>
+                    <th class="p-3 text-left">Signification</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr class="border-b border-white/10">
+                    <td class="p-3 font-semibold">ZeroDivisionError</td>
+                    <td class="p-3">Division par zéro.</td>
+                </tr>
+
+                <tr class="border-b border-white/10">
+                    <td class="p-3 font-semibold">ValueError</td>
+                    <td class="p-3">Valeur invalide.</td>
+                </tr>
+
+                <tr class="border-b border-white/10">
+                    <td class="p-3 font-semibold">TypeError</td>
+                    <td class="p-3">Type de donnée incorrect.</td>
+                </tr>
+
+                <tr class="border-b border-white/10">
+                    <td class="p-3 font-semibold">IndexError</td>
+                    <td class="p-3">Index inexistant dans une liste.</td>
+                </tr>
+
+                <tr>
+                    <td class="p-3 font-semibold">KeyError</td>
+                    <td class="p-3">Clé inexistante dans un dictionnaire.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Exercice 7 - Simulation de Deux Dés{% endblock %}
+
+{% block content %}
+
+<section class="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-10 shadow-2xl shadow-blue-950/50 mb-8">
+    <p class="text-blue-100 font-semibold mb-3">Exercice 7</p>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-5">
+        Simulation du Lancer de Deux Dés
+    </h1>
+
+    <p class="text-lg text-blue-50 max-w-3xl">
+        On jette deux dés et on note le résultat de chaque dé.
+        L'objectif est d'estimer la probabilité que les deux nombres obtenus soient égaux.
+    </p>
+</section>
+
+<section class="grid md:grid-cols-4 gap-5 mb-8">
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <p class="text-slate-400 text-sm">Cas favorables</p>
+        <p class="text-3xl font-bold text-blue-400">6</p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <p class="text-slate-400 text-sm">Cas possibles</p>
+        <p class="text-3xl font-bold text-indigo-400">36</p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <p class="text-slate-400 text-sm">Probabilité</p>
+        <p class="text-3xl font-bold text-purple-400">1/6</p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <p class="text-slate-400 text-sm">Pourcentage</p>
+        <p class="text-3xl font-bold text-emerald-400">16.67%</p>
+    </div>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Principe Mathématique</h2>
+
+    <p class="text-slate-300 mb-4">
+        Les combinaisons gagnantes sont :
+        <span class="font-semibold text-white">
+            (1,1), (2,2), (3,3), (4,4), (5,5), (6,6)
+        </span>.
+    </p>
+
+    <div class="rounded-xl bg-slate-950 border border-blue-500/40 p-5 text-xl font-bold text-blue-300">
+        P(égalité) = 6 / 36 = 1 / 6 ≈ 0.1667 = 16.67 %
+    </div>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Simulation Personnalisée</h2>
+
+    <p class="text-slate-300 mb-5">
+        Saisissez le nombre d'expériences à effectuer afin d'estimer la probabilité recherchée.
+    </p>
+
+    <form method="POST" class="flex flex-col md:flex-row gap-4 md:items-end">
+        {% csrf_token %}
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-2">
+                Nombre d'expériences
+            </label>
+
+            <input
+                type="number"
+                name="nombre_experiences"
+                value="{{ nombre_choisi }}"
+                min="1"
+                required
+                class="w-full md:w-72 rounded-xl bg-slate-950 border border-white/10 px-4 py-3 text-white outline-none focus:border-blue-400"
+            >
+        </div>
+
+        <button
+            type="submit"
+            class="rounded-xl bg-blue-600 hover:bg-blue-500 px-6 py-3 font-semibold transition"
+        >
+            Lancer
+        </button>
+    </form>
+
+    {% if resultat is not None %}
+    <div class="grid md:grid-cols-4 gap-5 mt-7">
+
+        <div class="rounded-2xl bg-slate-950 border border-white/10 p-5">
+            <p class="text-slate-400 text-sm">Lancers</p>
+            <p class="text-3xl font-bold text-blue-400">
+                {{ nombre_choisi }}
+            </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950 border border-white/10 p-5">
+            <p class="text-slate-400 text-sm">Probabilité simulée</p>
+            <p class="text-3xl font-bold text-purple-400">
+                {{ resultat }}
+            </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950 border border-white/10 p-5">
+            <p class="text-slate-400 text-sm">Pourcentage simulé</p>
+            <p class="text-3xl font-bold text-emerald-400">
+                {{ pourcentage_choisi }}%
+            </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950 border border-white/10 p-5">
+            <p class="text-slate-400 text-sm">Probabilité théorique</p>
+            <p class="text-3xl font-bold text-indigo-400">
+                0.1667
+            </p>
+        </div>
+
+    </div>
+    {% endif %}
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">1. Résultat de 10 expériences</h2>
+
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-blue-600">
+                <tr>
+                    <th class="p-3 text-left">Expérience</th>
+                    <th class="p-3 text-left">Dé 1</th>
+                    <th class="p-3 text-left">Dé 2</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for exp in experiences_10 %}
+                <tr class="border-b border-white/10">
+                    <td class="p-3">{{ exp.numero }}</td>
+                    <td class="p-3">🎲 {{ exp.de1 }}</td>
+                    <td class="p-3">🎲 {{ exp.de2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">
+        2. Test d'égalité pour 10 expériences
+    </h2>
+
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-indigo-600">
+                <tr>
+                    <th class="p-3 text-left">Expérience</th>
+                    <th class="p-3 text-left">Dé 1</th>
+                    <th class="p-3 text-left">Dé 2</th>
+                    <th class="p-3 text-left">Résultat</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in tests_10 %}
+                <tr class="border-b border-white/10">
+                    <td class="p-3">{{ item.numero }}</td>
+                    <td class="p-3">{{ item.de1 }}</td>
+                    <td class="p-3">{{ item.de2 }}</td>
+
+                    <td class="p-3">
+                        {% if item.egalite %}
+                        <span class="rounded-full bg-emerald-500/20 text-emerald-300 px-3 py-1">
+                            Égaux
+                        </span>
+                        {% else %}
+                        <span class="rounded-full bg-red-500/20 text-red-300 px-3 py-1">
+                            Différents
+                        </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">3. Probabilités simulées</h2>
+
+    <p class="text-slate-300 mb-5">
+        Calcul des probabilités pour :
+        1, 10, 20, 100, 1000, 5000, 10000 et 100000 expériences.
+    </p>
+
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-purple-600">
+                <tr>
+                    <th class="p-3 text-left">Nombre d'expériences</th>
+                    <th class="p-3 text-left">Probabilité simulée</th>
+                    <th class="p-3 text-left">Pourcentage</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in probabilites %}
+                <tr class="border-b border-white/10">
+                    <td class="p-3">{{ item.n }}</td>
+                    <td class="p-3">{{ item.probabilite }}</td>
+                    <td class="p-3 text-blue-300">
+                        {{ item.pourcentage }}%
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7">
+    <h2 class="text-2xl font-bold mb-4">Moteur de Simulation</h2>
+
+    <pre class="rounded-xl bg-black p-5 overflow-x-auto text-sm text-slate-200"><code>import random
+
+def lancer_des():
+    de1 = random.randint(1, 6)
+    de2 = random.randint(1, 6)
+    return de1, de2
+
+def test(de1, de2):
+    return de1 == de2
+
+def simulation(n):
+    nb_egalites = 0
+    for i in range(n):
+        de1, de2 = lancer_des()
+        if test(de1, de2):
+            nb_egalites += 1
+    return nb_egalites / n</code></pre>
+</section>
+
+{% endblock %}

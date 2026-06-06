@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - Exercices Django{% endblock %}
+
+{% block content %}
+
+<section class="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-10 shadow-2xl shadow-blue-950/50">
+    <p class="text-blue-100 font-semibold mb-3">Projet Python Django</p>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-5">
+        Accueil des Exercices
+    </h1>
+
+    <p class="text-lg text-blue-50 max-w-3xl">
+        Ce site présente les exercices réalisés avec Python Django.
+        Chaque exercice est organisé dans une page dédiée avec explication,
+        simulation et résultats.
+    </p>
+</section>
+
+<section class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-6 shadow-xl hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center text-2xl mb-5">
+            🎲
+        </div>
+
+        <h2 class="text-2xl font-bold mb-3">Exercice 7</h2>
+
+        <p class="text-slate-300 mb-6">
+            Simulation statistique du lancer de deux dés afin d'estimer
+            la probabilité d'obtenir deux nombres égaux.
+        </p>
+
+        <a href="{% url 'dice_simulation' %}"
+           class="inline-flex items-center rounded-xl bg-blue-500 px-5 py-3 font-semibold text-white hover:bg-blue-400 transition">
+            Accéder à l'exercice
+        </a>
+    </div>
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-6 shadow-xl hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-orange-500 flex items-center justify-center text-2xl mb-5">
+        ⚠️
+    </div>
+
+    <h2 class="text-2xl font-bold mb-3">Exceptions Python</h2>
+
+    <p class="text-slate-300 mb-6">
+        Documentation interactive sur try, except, else et finally avec un exemple de division sécurisée.
+    </p>
+
+    <a href="{% url 'exceptions_page' %}"
+       class="inline-flex items-center rounded-xl bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-400 transition">
+        Accéder à la page
+    </a>
+</div>
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-6 shadow-xl hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-emerald-500 flex items-center justify-center text-2xl mb-5">
+        🧱
+    </div>
+
+    <h2 class="text-2xl font-bold mb-3">Programmation Orientée Objet</h2>
+
+    <p class="text-slate-300 mb-6">
+        Documentation interactive sur les classes, les objets, l'encapsulation,
+        l'héritage et le polymorphisme.
+    </p>
+
+    <a href="{% url 'poo_page' %}"
+       class="inline-flex items-center rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-white hover:bg-emerald-400 transition">
+        Accéder à la page
+    </a>
+</div>
+
+
+</section>
+
+{% endblock %}

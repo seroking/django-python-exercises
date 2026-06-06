@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Programmation Orientée Objet{% endblock %}
+
+{% block content %}
+
+<section class="rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-10 shadow-2xl shadow-emerald-950/50 mb-8">
+    <p class="text-emerald-100 font-semibold mb-3">Documentation Python</p>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-5">
+        Programmation Orientée Objet avec Python
+    </h1>
+
+    <p class="text-lg text-emerald-50 max-w-3xl">
+        La programmation orientée objet permet de structurer une application à l'aide de classes,
+        d'objets, d'attributs et de méthodes.
+    </p>
+</section>
+
+<section class="grid md:grid-cols-3 gap-5 mb-8">
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h2 class="text-xl font-bold text-blue-400 mb-2">Encapsulation</h2>
+        <p class="text-slate-300 text-sm">
+            Protège les données d'un objet en contrôlant leur accès avec des méthodes.
+        </p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h2 class="text-xl font-bold text-emerald-400 mb-2">Héritage</h2>
+        <p class="text-slate-300 text-sm">
+            Permet à une classe de réutiliser les attributs et méthodes d'une autre classe.
+        </p>
+    </div>
+
+    <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h2 class="text-xl font-bold text-purple-400 mb-2">Polymorphisme</h2>
+        <p class="text-slate-300 text-sm">
+            Permet à plusieurs classes d'utiliser une même méthode avec des comportements différents.
+        </p>
+    </div>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Exemple d'Application : Clinique Vétérinaire</h2>
+
+    <p class="text-slate-300 mb-5">
+        Cette démonstration utilise une classe principale <strong>Animal</strong>,
+        puis deux classes dérivées : <strong>Chien</strong> et <strong>Chat</strong>.
+    </p>
+
+    <form method="POST" class="grid md:grid-cols-4 gap-4 items-end">
+        {% csrf_token %}
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-2">Nom</label>
+            <input
+                type="text"
+                name="nom"
+                value="{{ nom }}"
+                required
+                class="w-full rounded-xl bg-slate-950 border border-white/10 px-4 py-3 text-white outline-none focus:border-emerald-400"
+            >
+        </div>
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-2">Âge</label>
+            <input
+                type="number"
+                name="age"
+                value="{{ age }}"
+                min="1"
+                required
+                class="w-full rounded-xl bg-slate-950 border border-white/10 px-4 py-3 text-white outline-none focus:border-emerald-400"
+            >
+        </div>
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-2">Animal</label>
+            <select
+                name="animal"
+                class="w-full rounded-xl bg-slate-950 border border-white/10 px-4 py-3 text-white outline-none focus:border-emerald-400"
+            >
+                <option value="animal" {% if animal_choisi == "animal" %}selected{% endif %}>Animal général</option>
+                <option value="chien" {% if animal_choisi == "chien" %}selected{% endif %}>Chien</option>
+                <option value="chat" {% if animal_choisi == "chat" %}selected{% endif %}>Chat</option>
+            </select>
+        </div>
+
+        <button
+            type="submit"
+            class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3 font-semibold transition"
+        >
+            Créer l'objet
+        </button>
+    </form>
+
+    {% if resultat %}
+    <div class="grid md:grid-cols-3 gap-5 mt-7">
+        <div class="rounded-2xl bg-slate-950 border border-white/10 p-5">
+            <p class="text-slate-400 text-sm">Type d'objet</p>
+            <p class="text-3xl font-bold text-emerald-400">{{ resultat.type }}</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950 border border-white/10 p-5">
+            <p class="text-slate-400 text-sm">Informations</p>
+            <p class="text-lg font-semibold text-blue-300">{{ resultat.infos }}</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950 border border-white/10 p-5">
+            <p class="text-slate-400 text-sm">Méthode parler()</p>
+            <p class="text-lg font-semibold text-purple-300">{{ resultat.parole }}</p>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Classe de Base : Animal</h2>
+
+    <p class="text-slate-300 mb-4">
+        La classe <strong>Animal</strong> contient les informations communes :
+        nom, âge et espèce. Elle possède aussi les méthodes <strong>parler()</strong>
+        et <strong>afficher_informations()</strong>.
+    </p>
+
+    <pre class="rounded-xl bg-black p-5 overflow-x-auto text-sm text-slate-200"><code>class Animal:
+    nb_animaux = 0
+
+    def __init__(self, nom, age, espece):
+        self.__nom = nom
+        self.__age = age
+        self.espece = espece
+        Animal.nb_animaux += 1
+
+    def get_nom(self):
+        return self.__nom
+
+    def parler(self):
+        return f"{self.__nom} fait un son..."</code></pre>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Classe Dérivée : Chien</h2>
+
+    <p class="text-slate-300 mb-4">
+        La classe <strong>Chien</strong> hérite de la classe <strong>Animal</strong>
+        grâce à <strong>super()</strong>, puis redéfinit la méthode <strong>parler()</strong>.
+    </p>
+
+    <pre class="rounded-xl bg-black p-5 overflow-x-auto text-sm text-slate-200"><code>class Chien(Animal):
+    def __init__(self, nom, age, race):
+        super().__init__(nom, age, "Chien")
+        self.race = race
+
+    def parler(self):
+        return f"{self.get_nom()} aboie : Woof !"</code></pre>
+</section>
+
+<section class="rounded-2xl bg-white/10 border border-white/10 p-7 mb-8">
+    <h2 class="text-2xl font-bold mb-4">Démonstration du Polymorphisme</h2>
+
+    <p class="text-slate-300 mb-5">
+        La méthode <strong>parler()</strong> existe dans plusieurs classes,
+        mais son comportement change selon l'objet utilisé.
+    </p>
+
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-emerald-600">
+                <tr>
+                    <th class="p-3 text-left">Type d'objet</th>
+                    <th class="p-3 text-left">Nom</th>
+                    <th class="p-3 text-left">Résultat de parler()</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in demonstrations %}
+                <tr class="border-b border-white/10">
+                    <td class="p-3 font-semibold">{{ item.type }}</td>
+                    <td class="p-3">{{ item.nom }}</td>
+                    <td class="p-3 text-emerald-300">{{ item.resultat }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

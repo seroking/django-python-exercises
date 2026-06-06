@@ -1,0 +1,39 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/output.css' %}">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Exercices Django{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+
+<nav class="border-b border-white/10 bg-slate-900/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="{% url 'home' %}" class="text-2xl font-bold tracking-tight">
+            Projet<span class="text-blue-400">Django</span>
+        </a>
+
+        <div class="flex gap-6 text-sm font-medium">
+            <a href="{% url 'home' %}" class="hover:text-blue-400">Accueil</a>
+            <a href="{% url 'dice_simulation' %}" class="hover:text-blue-400">Exercice 7</a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-1 max-w-6xl w-full mx-auto px-6 py-10">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="border-t border-white/10 bg-slate-900">
+    <div class="max-w-6xl mx-auto px-6 py-6 text-center text-sm text-slate-400">
+        © 2026 — Réalisé par <span class="text-blue-400 font-semibold">Sero Oni</span>
+    </div>
+</footer>
+
+</body>
+</html>
